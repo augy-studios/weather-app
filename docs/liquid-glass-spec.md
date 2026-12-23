@@ -1051,7 +1051,12 @@ function pour(tray, open) {
   busy.get(tray)?.end();
   tray.style.transition = "none";
   tray.style.transform = "none";
-  members.forEach((el) => Object.assign(el.style, { transition: "none", translate: "none", scale: "none", opacity: "1" }));
+  // Buttons in a group of their own: the group holds still, and they move.
+  const groups = new Set();
+  for (const el of buttons) {
+    for (let up = el.parentElement; up !== tray && !up.matches(".tray-buttons"); up = up.parentElement) groups.add(up);
+  }
+  [...groups, ...members].forEach((el) => Object.assign(el.style, { transition: "none", translate: "none", scale: "none", opacity: "1" }));
   const rests = members.map((el) => restOf(el, tray));
   const box = tray.getBoundingClientRect();
   const [home] = rests;
@@ -1116,9 +1121,9 @@ function pour(tray, open) {
       busy.delete(tray);
       look.off();
       tray.style.removeProperty("transform");
-      members.forEach((el) => ["translate", "scale", "opacity"].forEach((p) => el.style.removeProperty(p)));
+      [...groups, ...members].forEach((el) => ["translate", "scale", "opacity"].forEach((p) => el.style.removeProperty(p)));
       void tray.offsetWidth; // lands on the tray's own CSS with no transition
-      tray.style.removeProperty("transition");
+      [tray, ...groups].forEach((el) => el.style.removeProperty("transition"));
     },
   });
   place();
