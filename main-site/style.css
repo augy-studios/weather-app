@@ -1196,6 +1196,11 @@ input[type="range"]::-moz-range-thumb {
 .maplibregl-ctrl-bottom-right { bottom: calc(var(--tl-h, 90px) + var(--hud-bottom) + 6px); }
 .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group { margin-right: var(--hud-edge); }
 .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib { margin: 0 0 6px; }
+/* Where the tray's column would reach the zoom buttons, they move to the left. */
+@media (max-height: 860px) {
+  .maplibregl-ctrl-bottom-right { left: 0; display: flex; flex-direction: column; align-items: flex-end; }
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group { align-self: flex-start; margin: 0 0 10px var(--hud-edge-left); }
+}
 .maplibregl-ctrl.maplibregl-ctrl-attrib {
   background: var(--surface-solid);
   color: var(--muted-strong);
