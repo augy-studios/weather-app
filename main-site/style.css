@@ -1606,3 +1606,60 @@ input[type="range"]::-moz-range-thumb {
   .tl-when { min-width: 60px; }
   #share-card .bigtemp { font-size: 3.2rem; }
 }
+
+/* ---- Liquid glass, per docs/liquid-glass-spec.md ----
+   js/glass.js says what is glass. The weather cards are plain. */
+.card.glass {
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* The kit's press flex replaces each button's transitions, so the tray's
+   unroll is listed again beside it. */
+.liquid-glass .tray .glass-btn[data-lens] {
+  transition: scale 0.35s cubic-bezier(0.3, 1.9, 0.5, 1), background-color 0.2s ease, transform 0.15s ease, color 0.15s ease;
+}
+.liquid-glass .tray .tray-buttons > :is(button, a)[data-lens] {
+  transition:
+    opacity calc(var(--tray-time) * 0.8) ease,
+    translate var(--tray-time) var(--tray-ease),
+    scale var(--tray-time) var(--tray-ease),
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+  transition-delay: calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), 0s, 0s, 0s;
+}
+.liquid-glass .tray.collapsed .tray-buttons > :is(button, a)[data-lens] { transition-delay: 0s; }
+.liquid-glass .tray .tray-tab[data-lens] {
+  transition: scale 0.35s cubic-bezier(0.3, 1.9, 0.5, 1), background-color 0.2s ease, border-radius var(--tray-time) var(--tray-ease);
+}
+
+/* The chosen page and map layers keep the brand fill. */
+.liquid-glass .glass-btn[aria-selected="true"],
+.liquid-glass .map-controls .toggle-btn.active { --lens-tint: var(--brand-fill); }
+.liquid-glass .toast {
+  --lens-tint: var(--brand-fill-strong);
+  --lens-tint-large: var(--brand-fill-strong);
+}
+
+/* Over map tiles the glass needs most of its tint. */
+.liquid-glass :is(.map-controls, .maplibregl-map) [data-lens],
+.liquid-glass .timeline {
+  --lens-tint: color-mix(in srgb, var(--page-bg) 80%, transparent);
+  --lens-tint-large: color-mix(in srgb, var(--page-bg) 84%, transparent);
+}
+.liquid-glass .map-controls .toggle-btn.active { --lens-tint: var(--brand-fill); }
+
+/* Dimming only, so the dialog's glass can still see the page. */
+.liquid-glass .modal-backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 0.2s ease, visibility 0s linear 0s;
+}
+.liquid-glass .modal-backdrop.hidden {
+  opacity: 1;
+  background-color: transparent;
+  transition: background-color 0.18s ease, visibility 0s linear 0.18s;
+}

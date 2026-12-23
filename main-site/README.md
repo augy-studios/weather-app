@@ -55,6 +55,15 @@ Looked at and left out: ICHEC (ichec.ie) runs Met Éireann's models on its super
    - `/api/cron/warnings`, every ten minutes: takes in the European warnings sent since its last run from MeteoGate, and keeps those in force, with their areas' shapes, in Blob, a file per country. The first run goes back two days and may take two runs. Needs Blob.
 6. Bump `VERSION` in `sw.js` on every deploy, or nobody sees the update bar.
 
+## Liquid glass
+
+The tray, the map's controls and popups, the dialogs and the toast are liquid
+glass, to `docs/liquid-glass-spec.md` at the repo root: they bend the page
+behind them in Chromium, and are frosted with lit edges elsewhere. The weather
+cards are content, so they stay plain. `js/glass-page.js` and
+`liquid-glass.css` are copied from the spec unchanged; `js/glass.js` says what
+is glass here. Graphics Low in the theme window turns it off.
+
 ## How to Use: General Use
 ### Search for city
 1. Key in your desired city in the search bar

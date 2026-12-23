@@ -40,6 +40,11 @@ main-site/
     └── countries.js                   # country outlines + sample points, built by build-countries.mjs
 ```
 
+## Liquid glass
+
+The tray, map controls and dialogs are liquid glass, with a High and Low graphics setting in the theme
+window. [`docs/liquid-glass-spec.md`](docs/liquid-glass-spec.md) says how it works and is fitted.
+
 ## Running locally
 
 Requires Node 22 and the [Vercel CLI](https://vercel.com/docs/cli) (the `/api` routes are Vercel

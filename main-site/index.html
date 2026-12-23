@@ -78,6 +78,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
   <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="/liquid-glass.css">
   <link rel="stylesheet" href="/style.css">
 </head>
 
@@ -472,6 +473,12 @@
         <button class="mode-btn mode-btn-wide" type="button" data-mode="time" aria-pressed="false"><span data-icon="clock"></span><span data-i18n="theme.time-based">Time-based</span></button>
       </div>
       <p class="mode-note" id="modeNote" hidden></p>
+      <p class="modal-section-label" data-i18n="theme.graphics">Graphics</p>
+      <div class="mode-toggle" role="group" data-i18n-attr="aria-label:theme.graphics" aria-label="Graphics">
+        <button class="mode-btn" type="button" data-glass-quality="high" aria-pressed="true" data-i18n="theme.graphics-high">High</button>
+        <button class="mode-btn" type="button" data-glass-quality="low" aria-pressed="false" data-i18n="theme.graphics-low">Low</button>
+      </div>
+      <p class="mode-note" data-i18n="theme.graphics-note">High is liquid glass. Low is plain frosted glass, for a slower device.</p>
       <p class="modal-section-label" data-i18n="theme.brand-colour">Brand colour</p>
       <div class="swatch-grid" id="swatchGrid"></div>
     </div>
@@ -709,6 +716,7 @@
   <script src="/js/info.js" defer></script>
   <script src="/script.js" defer></script>
   <script src="/js/update.js" defer></script>
+  <script type="module" src="/js/glass.js"></script>
 </body>
 
 </html>
