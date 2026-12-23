@@ -1,7 +1,7 @@
 // Bump on every deploy that changes anything this worker serves. The browser
 // compares this file byte for byte, so an unchanged VERSION means no update
 // reaches anybody and the update bar never appears.
-const VERSION = "v25";
+const VERSION = "v26";
 const CACHE = `weather-${VERSION}`;
 
 // Kept across versions, so an update doesn't throw away what makes the site
@@ -47,6 +47,7 @@ const ASSETS = [
   "/js/offline.js",
   "/js/info.js",
   "/js/glass.js",
+  "/js/glass-blobs.js",
   "/js/glass-page.js",
   // The i18n runtime and every language, so the switcher works offline. Add a
   // language's file here when it goes into i18n/locales.js.
